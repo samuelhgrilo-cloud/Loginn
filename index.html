@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>FFH4X Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #111 0%, #000 60%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+.panel {
+  width: 330px;
+  background: #0c0c0c;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 0 30px rgba(255,0,0,0.3);
+  animation: fadeIn 0.6s ease;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+input {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #1a1a1a;
+  color: white;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(90deg, #b00000, #ff0000);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.status {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.scriptBox {
+  background: #000;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 14px;
+  font-size: 12px;
+  display: none;
+  word-break: break-all;
+  animation: fadeIn 0.4s ease;
+}
+
+.copyBtn {
+  margin-top: 8px;
+  background: #222;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+  <h2>FFH4X LOGIN</h2>
+
+  <input type="password" id="senha" placeholder="Digite a senha">
+
+  <button onclick="login()">ENTRAR</button>
+
+  <div class="status" id="status"></div>
+
+  <div class="scriptBox" id="script">
+loadstring(game:HttpGet("https://pastefy.app/a2Ciagmd/raw"))()
+  </div>
+
+  <button class="copyBtn" id="copy" style="display:none;" onclick="copiar()">COPIAR SCRIPT</button>
+</div>
+
+<script>
+function login() {
+  const senha = document.getElementById("senha").value;
+  const status = document.getElementById("status");
+  const script = document.getElementById("script");
+  const copy = document.getElementById("copy");
+
+  if (senha === "FFH4XVIP") {
+    status.innerHTML = "✅ Senha correta!";
+    status.style.color = "#00ff7f";
+    script.style.display = "block";
+    copy.style.display = "block";
+  } else {
+    status.innerHTML = "❌ Senha incorreta";
+    status.style.color = "red";
+    script.style.display = "none";
+    copy.style.display = "none";
+  }
+}
+
+function copiar() {
+  const texto = document.getElementById("script").innerText;
+  navigator.clipboard.writeText(texto);
+  alert("Script copiado!");
+}
+</script>
+
+</body>
+</html>
